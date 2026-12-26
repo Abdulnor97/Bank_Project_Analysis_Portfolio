@@ -1,20 +1,33 @@
-# Bank Transactions Analysis | SQL & Power BI
+# Bank Transactions Analysis Using PostgreSQL and Power BI
 
-## Project Overview
+> **One-line summary:** Analysed 5 million synthetic banking transactions across five connected tables to understand activity over time, branch performance, customer channels and loan default risk.
+
+**Tools:** PostgreSQL · SQL · pgAdmin · VS Code · Power BI · GitHub  
+**Data:** Synthetic (created for learning and portfolio purposes, no real customer or banking information) · 5 million transactions, 2023-2025 · 5 tables  
+**Status:** Completed
+
+---
+
+## 🎯 Objective
 
 How does a bank's daily activity change over time? Which branches handle the most money? And are some borrowers more likely to struggle with loan repayments?
 
-This project explores these questions using a dataset of **5 million banking transactions** covering 2023–2025.
+The goal was to turn a large collection of banking records into useful insights that help explain customer activity, branch performance and lending risks.
 
-The goal was to turn a large collection of banking records into useful insights that help explain customer activity, branch performance, and lending risks.
+---
 
-The analysis was carried out using PostgreSQL, SQL, and Power BI.
+## 🧭 Methodology
 
-> **Note:** This is a synthetic dataset created for learning and portfolio purposes. It does not contain real customer or banking information.
+1. **Data Exploration:** Reviewed the five connected tables and checked row counts, missing values and duplicates.
+2. **Data Cleaning:** The dataset deliberately includes messy data (duplicates, nulls, inconsistent city names), which I cleaned in SQL.
+3. **Analysis:** Answered five business questions in PostgreSQL using CTEs, window functions and joins.
+4. **Visualisation:** Built charts and interactive dashboards in Power BI.
 
-## Dataset at a Glance
+---
 
-The project includes five connected datasets:
+## 🗂️ Data Exploration and Preparation
+
+**Data summary:** Five connected datasets covering 2023-2025.
 
 | Dataset | Records |
 |---|---:|
@@ -24,18 +37,15 @@ The project includes five connected datasets:
 | Loans | 20,000 |
 | Branches | 20 |
 
-## Tools Used
-
-- **PostgreSQL:** Database management and querying.
-- **SQL:** Data cleaning, analysis, and answering business questions.
-- **pgAdmin:** Managing and querying the PostgreSQL database.
-- **VS Code:** Writing and organising SQL scripts and project files.
-- **Power BI:** Creating visualisations and interactive dashboards.
-- **GitHub:** Documenting and showcasing the project.
+**Steps taken:**
+- **Loaded the data** into PostgreSQL and managed it with pgAdmin.
+- **Missing values:** Approximately 1% of transactions had a missing channel value. <!-- TODO: add what you did with them, and any other nulls you found (e.g. missing income) -->
+- **Duplicates:** <!-- TODO: how many duplicates did you find and remove? -->
+- **Inconsistent city names:** <!-- TODO: give one example, e.g. "Mogadishu" vs "Muqdisho", and how you standardised it -->
 
 ---
 
-## What Did the Data Reveal?
+## 📊 Analysis and Visualisation
 
 ### 1. Banking Activity Over Time
 
@@ -43,18 +53,11 @@ The project includes five connected datasets:
 
 The first analysis explored how transaction activity changed throughout the three years, including the amount deposited and withdrawn each month.
 
-[View SQL Query](./Bank_Project_Portofolio/project_sql/1_monthly_transaction_trends.sql)
-
 ![Monthly Transaction Trends](./Bank_Project_Portofolio/Images/1_monthly_trends.png)
 
-**Key Findings:**
+**Findings:** Monthly transaction volume increased from 72,541 in January 2023 to 209,119 in December 2025. Total deposits were approximately **$205.8 million** and total withdrawals approximately **$198.2 million**. December recorded the highest transaction activity.
 
-- Monthly transaction volume increased from 72,541 in January 2023 to 209,119 in December 2025.
-- Total deposits were approximately **$205.8 million**.
-- Total withdrawals were approximately **$198.2 million**.
-- December recorded the highest transaction activity.
-
-**What this tells us:** Banking activity grew considerably during the period, showing an increase in the use of banking services.
+[View SQL Query](./Bank_Project_Portofolio/project_sql/1_monthly_transaction_trends.sql)
 
 ### 2. Branch Performance
 
@@ -62,35 +65,23 @@ The first analysis explored how transaction activity changed throughout the thre
 
 This analysis compared branches based on the number of successful transactions and the total amount of money they handled.
 
-[View SQL Query](./Bank_Project_Portofolio/project_sql/2_top_branches.sql)
-
 ![Top Branches](./Bank_Project_Portofolio/Images/2_top_branches.png)
 
-**Key Findings:**
+**Findings:** The four highest-ranking branches by transaction value were all located in Mogadishu. Mogadishu accounted for approximately **41%** of the total money moved and Hargeisa approximately **20%**.
 
-- The four highest-ranking branches by transaction value were all located in Mogadishu.
-- Mogadishu accounted for approximately **41%** of the total money moved.
-- Hargeisa accounted for approximately **20%**.
-
-**What this tells us:** Banking activity was concentrated in Mogadishu, with Hargeisa also representing a significant share.
+[View SQL Query](./Bank_Project_Portofolio/project_sql/2_top_branches.sql)
 
 ### 3. Customer Transaction Channels
 
 **Business Question:** Which channels do customers use, and is it changing?
 
-Customers can access banking services through different channels. This analysis examined which channels were used most and how usage changed from year to year.
-
-[View SQL Query](./Bank_Project_Portofolio/project_sql/3_channel_usage.sql)
+This analysis examined which channels were used most and how usage changed from year to year.
 
 ![Channel Usage](./Bank_Project_Portofolio/Images/3_channel_usage.png)
 
-**Key Findings:**
+**Findings:** Mobile App transactions represented approximately **51%** of channel activity. The overall channel mix remained relatively stable across the years. Approximately **1%** of transactions had a missing channel value.
 
-- Mobile App transactions represented approximately **51%** of channel activity.
-- The overall channel mix remained relatively stable across the years.
-- Approximately **1%** of transactions had a missing channel value.
-
-**What this tells us:** Mobile banking was the most widely used channel in the dataset, highlighting the importance of digital banking services.
+[View SQL Query](./Bank_Project_Portofolio/project_sql/3_channel_usage.sql)
 
 ### 4. Loan Default Risk
 
@@ -98,30 +89,17 @@ Customers can access banking services through different channels. This analysis 
 
 This analysis compared loan repayment outcomes across customer income groups to understand whether income levels were associated with different default rates.
 
-[View SQL Query](./Bank_Project_Portofolio/project_sql/5_loan_default_risk.sql)
-
 ![Loan Default Risk](./Bank_Project_Portofolio/Images/5_loan_default_risk.png)
 
-**Key Findings:**
+**Findings:** Customers earning below $300 per month had a default rate of **19.3%**, compared with **6.9%** for the $300-$599 group and **13.2%** for customers with unknown income. The overall loan default rate was approximately **10.7%**.
 
-- Customers earning below $300 per month had a default rate of **19.3%**.
-- The $300–$599 income group had a default rate of **6.9%**.
-- Customers with unknown income information had a default rate of **13.2%**.
-- The overall loan default rate was approximately **10.7%**.
-
-**What this tells us:** The lowest-income group had the highest observed default rate. Income information may therefore be useful when assessing lending risk.
+[View SQL Query](./Bank_Project_Portofolio/project_sql/5_loan_default_risk.sql)
 
 ### 5. Top Deposit Customers by Branch
 
 **Business Question:** Who are the top three depositors in each branch?
 
-This analysis identified the three customers with the highest successful deposit totals in each branch.
-
-[View SQL Query](./Bank_Project_Portofolio/project_sql/4_top_customers.sql)
-
-The results covered **20 branches and 60 customer rankings**.
-
-**Selected Findings:**
+This analysis identified the three customers with the highest successful deposit totals in each branch. The results covered **20 branches and 60 customer rankings**.
 
 | Branch             | Customer ID | Total Deposits |
 |:-------------------|------------:|---------------:|
@@ -130,37 +108,51 @@ The results covered **20 branches and 60 customer rankings**.
 | Garowe Branch 1    | 68759       | $131,620.70    |
 | Mogadishu Branch 4 | 43430       | $86,817.39     |
 
-**What this tells us:** Deposit activity varied across branches, and identifying high-value depositors can help a bank better understand its customer relationships.
+[View SQL Query](./Bank_Project_Portofolio/project_sql/4_top_customers.sql)
+
+### Power BI Dashboard
+
+<!-- TODO: add a screenshot of your Power BI dashboard here, e.g. ![Power BI Dashboard](./Bank_Project_Portofolio/Images/dashboard.png) -->
 
 ---
 
-## Final Thoughts
+## 🔑 Key Findings
 
-This project demonstrates how banking data can be used to answer practical business questions.
+1. 📈 **Growth:** Monthly transactions grew from 72,541 to 209,119 over the three years.
+2. 🏦 **Concentration:** Mogadishu branches handled about 41% of the money moved, with Hargeisa at about 20%.
+3. 📱 **Digital banking:** The Mobile App carried about 51% of channel activity.
+4. 💳 **Lending risk:** Borrowers earning under $300 per month had the highest default rate, 19.3% against 10.7% overall.
+5. 👥 **High-value customers:** A small group of customers ranked among the top depositors in their branches.
 
-The analysis highlighted several important patterns:
+---
 
-- 📈 Transaction activity grew over the three-year period.
-- 🏦 Mogadishu branches handled a substantial share of the total transaction value.
-- 📱 Mobile App was the leading transaction channel.
-- 💳 Lower-income borrowers showed a higher observed loan default rate.
-- 👥 A small group of customers ranked among the highest depositors in their respective branches.
+## 📝 Summary
 
-The project helped me strengthen my SQL skills, practise analysing large datasets, and communicate findings in a way that supports better business understanding.
+Analysed 5 million synthetic banking transactions across five tables in PostgreSQL, using CTEs, window functions and joins to answer five business questions about activity over time, branch performance, customer channels, loan default risk and top depositors. Cleaned deliberately messy data (duplicates, nulls and inconsistent city names) in SQL and presented the results with Power BI. The project strengthened my SQL skills, gave me practice with large datasets, and helped me communicate findings in a way that supports better business understanding.
 
-## Project Structure
+**Next steps:** <!-- TODO: keep only the ones you really want to do -->
+- Add a forecasting view of monthly transactions.
+- Repeat the analysis on real banking data if it becomes available.
+- Add more risk factors to the loan default analysis, such as loan size or age.
+
+---
+
+## 💻 Code and Files
+
+- 📁 `project_sql/`: SQL scripts for each business question (linked above)
+- 📁 `Images/`: charts and dashboard screenshots
 
 ```text
 Bank_Project_Portofolio/
 │
 ├── README.md
 │
-├── SQL/
-│   ├── Q1_monthly_transactions.sql
-│   ├── Q2_top_branches.sql
-│   ├── Q3_channel_usage.sql
-│   ├── Q4_top_depositors.sql
-│   └── Q5_loan_default_risk.sql
+├── project_sql/
+│   ├── 1_monthly_transaction_trends.sql
+│   ├── 2_top_branches.sql
+│   ├── 3_channel_usage.sql
+│   ├── 4_top_customers.sql
+│   └── 5_loan_default_risk.sql
 │
 └── Images/
     ├── 1_monthly_trends.png
@@ -168,3 +160,7 @@ Bank_Project_Portofolio/
     ├── 3_channel_usage.png
     └── 5_loan_default_risk.png
 ```
+
+---
+
+**Abdulkadir Nor Salah** · [LinkedIn](https://www.linkedin.com/in/abdulkadirnor/) · [GitHub](https://github.com/Abdulnor97) · abdukhadirnor@gmail.com
